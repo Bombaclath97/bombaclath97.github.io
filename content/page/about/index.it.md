@@ -8,5 +8,8 @@ readingTime: false
 *Mi chiamo Bomba. Puoi chiamarmi Bomba.\
 Se hai trovato questo blog, mi dispiace.*\
 \
-Di mestiere sviluppo software, e al momento faccio consulenza. Adoro fare cose, basta che c'entrino i computer e che mi ci possa divertire.\
-Probabilmente il blog, a oggi, conterrà giusto un paio di pagine, perché o me ne dimenticherò o mi verrà a noia.\
+Sono un appassionato di informatica da sempre. Ora lo faccio di mestiere
+e quindi mi fa cacare. Qua sopra voglio raccogliere un po' di quello che
+continua ad appassionarmi in questo mondo fatto di corporate e merda varia.
+
+Autistici di tutto il mondo unitevi!

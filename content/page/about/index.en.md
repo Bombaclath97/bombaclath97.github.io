@@ -6,7 +6,10 @@ readingTime: false
 ---
 
 *My name is Bomba. You can call me Bomba.\
-If you found this blog, I'm sorry.*\
-\
-I am a developer, currently working as a consultant. I love doing stuff, as long as the stuff is computer related and I can have fun with it.\
-Probably the blog as of today will contain just a couple of pages, because I will either forget about it or grow tired of it.\
+If you found this blog, I'm sorry.*
+
+I've been into computers forever. Now I do it for a living, so it sucks ass. Here
+I want to collect a bit of what still gets me excited in this world made of
+corporate stuff and assorted shit.
+
+Autists of the world, unite!
