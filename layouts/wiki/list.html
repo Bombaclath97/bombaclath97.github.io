@@ -1,0 +1,23 @@
+{{ define "main" }}
+    <header class="section-card">
+        <div class="section-details">
+            <h3 class="section-count">{{ T "list.page" (len .RegularPagesRecursive) }}</h3>
+            <h1 class="section-term">{{ .Title }}</h1>
+            {{ with .Description }}<h2 class="section-description">{{ . }}</h2>{{ end }}
+        </div>
+    </header>
+
+    {{ with .Content }}<article class="main-article"><div class="article-content">{{ . }}</div></article>{{ end }}
+
+    <section class="article-list--compact">
+        {{ range .Pages.ByTitle }}
+            {{ partial "article-list/compact" . }}
+        {{ end }}
+    </section>
+
+    {{ partialCached "footer/footer" . }}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "wiki") }}
+{{ end }}

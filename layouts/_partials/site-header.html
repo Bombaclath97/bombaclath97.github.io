@@ -1,0 +1,23 @@
+<header class="site-header">
+    <a class="site-header__name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+
+    <form class="site-search" role="search" data-index="{{ "index.json" | relLangURL }}" data-empty="{{ T "search.none" }}">
+        {{ partial "helper/icon" "search" }}
+        <input type="search" name="q" autocomplete="off" placeholder="{{ T "search.placeholder" }}" aria-label="{{ T "search.title" }}">
+        <div class="site-search__results" aria-live="polite" hidden></div>
+    </form>
+
+    <nav class="site-flags" aria-label="Lingua / Language">
+        {{ $page := . }}
+        {{ range hugo.Sites }}
+            {{ $lang := .Language.Name }}
+            {{ $url := .Home.RelPermalink }}
+            {{ range $page.AllTranslations }}
+                {{ if eq .Language.Name $lang }}{{ $url = .RelPermalink }}{{ end }}
+            {{ end }}
+            <a href="{{ $url }}" hreflang="{{ $lang }}" lang="{{ $lang }}" title="{{ .Language.Label }}" aria-label="{{ .Language.Label }}" {{ if eq $lang $page.Language.Name }}aria-current="true"{{ end }}>
+                {{ partial (printf "flags/%s.html" $lang) . }}
+            </a>
+        {{ end }}
+    </nav>
+</header>

@@ -1,0 +1,33 @@
+[[main]]
+    identifier = "home"
+    name = "Blog"
+    pageRef = "/"
+    weight = 1
+    params = { icon = "home" }
+
+[[main]]
+    identifier = "writeup"
+    name = "Writeup"
+    pageRef = "/writeup"
+    weight = 2
+    params = { icon = "hash" }
+
+[[main]]
+    identifier = "wiki"
+    name = "Wiki"
+    pageRef = "/wiki"
+    weight = 3
+    params = { icon = "archives" }
+
+[[main]]
+    identifier = "about"
+    name = "About"
+    pageRef = "/page/about"
+    weight = 4
+    params = { icon = "user" }
+
+[[social]]
+    identifier = "github"
+    name = "GitHub"
+    url = "https://github.com/Bombaclath97"
+    params = { icon = "brand-github" }

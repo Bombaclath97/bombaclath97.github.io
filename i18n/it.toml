@@ -1,0 +1,13 @@
+[article.alert]
+    tip = "Daje"
+    warning = "Bro, occhio"
+    caution = "Porco cane"
+    banger = "FUCKING BANGER"
+
+[notFound]
+    title = "404"
+    subtitle = "AKA o io ho scassato un link, o te hai fatto una cacata"
+
+[search]
+    placeholder = "Cerca nel blog…"
+    none = "Niente, bro."

@@ -1,0 +1,19 @@
+[it]
+    label = "Italiano"
+    locale = "it-IT"
+    weight = 1
+    [it.params.sidebar]
+        subtitle = "Troiaio mentale, con focus su computer, programmazione e videogiochi. Se hai trovato questo blog, cazzi tua"
+    [it.params.footer]
+        since = 2021
+        customText = "Made with ❤️ by Bomba, your lord and savior"
+
+[en]
+    label = "English"
+    locale = "en-US"
+    weight = 2
+    [en.params.sidebar]
+        subtitle = "Mental clusterfuck, with a focus on computers, programming and videogames. If you found this blog, that's your fucking problem"
+    [en.params.footer]
+        since = 2021
+        customText = "Made with ❤️ by Bomba, your lord and savior"

@@ -1,0 +1,7 @@
+<section class="widget wiki-tree">
+    <div class="widget-icon">{{ partial "helper/icon" "archives" }}</div>
+    <h2 class="widget-title section-title">Wiki</h2>
+    <nav aria-label="Wiki">
+        {{ partial "wiki-branch.html" (dict "page" (site.GetPage "/wiki") "current" .Context) }}
+    </nav>
+</section>

@@ -1,0 +1,34 @@
+mainSections = ["post", "writeup"]
+favicon = "img/favicon.png"
+
+[sidebar]
+    avatar = "img/avatar.jpg"
+
+
+[article]
+    toc = true
+    readingTime = true
+
+[article.alertIcon]
+    note = "📝"
+    tip = "🤙"
+    important = "📌"
+    warning = "⚠️"
+    caution = "🚨"
+    banger = "💥"
+
+[comments]
+    enabled = false
+
+[colorScheme]
+    toggle = true
+    default = "auto"
+
+[widgets]
+    homepage = []
+    page = [{ type = "toc" }]
+    wiki = [{ type = "wiki-tree" }, { type = "toc" }]
+
+[dateFormat]
+    published = ":date_medium"
+    lastUpdated = ":date_medium"

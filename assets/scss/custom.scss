@@ -1,0 +1,232 @@
+/* Palette: Tramonto (dark) + Nduja (light). Change the colours here. */
+@font-face { font-family: "Inter"; src: url("../fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+@mixin palette($bg, $surface, $border, $text, $muted, $accent, $on-accent, $accent2, $accent3) {
+    --accent2: #{$accent2};
+    --accent3: #{$accent3};
+    --body-background: #{$bg};
+    --body-text-color: #{$muted};
+    --accent-color: #{$accent};
+    --accent-color-darker: #{$accent};
+    --accent-color-text: #{$on-accent};
+    --card-background: #{$surface};
+    --card-background-selected: #{$border};
+    --card-text-color-main: #{$text};
+    --card-text-color-secondary: #{$muted};
+    --card-text-color-tertiary: #{$muted};
+    --card-separator-color: #{$border};
+    --blockquote-background-color: #{$bg};
+    --code-background-color: #{rgba($accent, .12)};
+    --code-text-color: #{$text};
+    --pre-background-color: #{$bg};
+    --pre-text-color: #{$text};
+    --table-border-color: #{$border};
+    --tr-even-background-color: #{$bg};
+    --kbd-border-color: #{$border};
+    --link-background-color: #{red($accent)}, #{green($accent)}, #{blue($accent)};
+    --link-background-opacity: .18;
+    --link-background-opacity-hover: .32;
+    --scrollbar-thumb: #{$border};
+    --scrollbar-track: #{$bg};
+}
+
+:root, :root[data-scheme="light"] {
+    @include palette(#fff6f1, #ffffff, #f0cfc6, #22070a, #75474a, #c01f0e, #ffffff, #8c5500, #a8134a);
+}
+:root[data-scheme="dark"] {
+    @include palette(#170a16, #261025, #542449, #fff0f3, #d2a8bd, #ff5d73, #24000a, #ffa62b, #d77bff);
+}
+
+:root {
+    --base-font-family: "Inter", var(--sys-font-family), sans-serif;
+    --code-font-family: "JetBrains Mono", monospace;
+    --card-border-radius: 14px;
+}
+
+.site-name, .article-title, .section-term, .widget-title, .article-content h1, .article-content h2, .article-content h3 {
+    font-family: "Space Grotesk", var(--base-font-family);
+}
+
+.article-list article, .article-list--compact, .main-article, .section-card, .not-found-card, .widget--toc, .wiki-tree nav {
+    border: 1px solid var(--card-separator-color);
+}
+
+.article-category a {
+    background: var(--accent-color) !important;
+    color: var(--accent-color-text) !important;
+}
+
+/* Home: first post big, the others in two columns */
+.article-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    @media (min-width: 768px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    > article:first-child { grid-column: 1 / -1; }
+}
+
+.card-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    font: 700 4.4rem "Space Grotesk", sans-serif;
+    background: var(--accent-color);
+    color: var(--body-background);
+}
+.article-list > article:first-child .card-art { height: 190px; font-size: 6.4rem; }
+.article-list > article:nth-child(3n+2) .card-art { background: var(--accent2); }
+.article-list > article:nth-child(3n) .card-art { background: var(--accent3); }
+
+.article-content blockquote.alert.alert-banger { --alert-color: var(--accent-color); border-left-color: var(--accent-color); background: var(--code-background-color); }
+
+.wiki-tree nav {
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    padding: var(--spacing-lg);
+    font-size: 1.5rem;
+
+    ul { list-style: none; margin: 0; padding: 0; }
+    ul ul { padding-left: 14px; }
+    a { display: block; padding: 6px 0; color: var(--card-text-color-secondary); }
+    a[aria-current="page"] { color: var(--accent-color); font-weight: 700; }
+}
+
+/* Headings can start at h1 or h2: hide the empty wrapper levels in the table of contents */
+.toc-nav li:not(:has(> a)) { list-style: none; }
+.toc-nav li:not(:has(> a)) > :is(ul, ol) { margin-left: 0; padding-left: 0; }
+
+/* Floating header: blog name, search, language flags */
+:root { --header-offset: 92px; --main-top-padding: 24px; }
+/* Not scroll-padding-top on html: it makes the page jump while typing in the sticky search bar */
+.article-content :is(h1, h2, h3, h4)[id] { scroll-margin-top: var(--header-offset); }
+
+.site-header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    box-sizing: border-box;
+    width: calc(100% - 24px);
+    max-width: 1536px;
+    margin: 12px auto 0;
+    padding: 10px 20px;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 560px) 1fr;
+    grid-template-areas: "name search flags";
+    align-items: center;
+    gap: 10px 20px;
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l2);
+
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "name flags" "search search";
+        padding: 10px 14px;
+    }
+}
+
+.site-header__name {
+    grid-area: name;
+    font: 700 2rem "Space Grotesk", sans-serif;
+    color: var(--accent-color);
+}
+
+.site-search {
+    grid-area: search;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0 14px;
+    background: var(--body-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: 10px;
+    color: var(--card-text-color-secondary);
+
+    &:focus-within { border-color: var(--accent-color); }
+    > svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    input {
+        width: 100%;
+        min-height: 44px;
+        border: 0;
+        outline: 0;
+        background: none;
+        font: inherit;
+        font-size: 1.6rem;
+        color: var(--card-text-color-main);
+    }
+}
+
+.site-search__results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 6px;
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l2);
+
+    a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; }
+    a:hover, a:focus { background: var(--body-background); }
+    strong { color: var(--card-text-color-main); font-size: 1.6rem; }
+    span { color: var(--card-text-color-secondary); font-size: 1.3rem; overflow-wrap: anywhere; }
+    p { margin: 0; padding: 10px 12px; }
+    mark { background: none; color: var(--accent-color); font-weight: 700; }
+}
+
+.site-flags {
+    grid-area: flags;
+    justify-self: end;
+    display: flex;
+    gap: 6px;
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        opacity: .55;
+    }
+    a:hover { opacity: 1; }
+    a[aria-current] { opacity: 1; border-color: var(--accent-color); }
+    svg { border-radius: 3px; }
+}
+
+/* md and up only: on phones the sidebar is in the normal flow and "top" would just shift it */
+@media (min-width: 768px) {
+    .left-sidebar.sticky, .right-sidebar.sticky { top: var(--header-offset); }
+    .left-sidebar { max-height: calc(100vh - var(--header-offset)); }
+}
+
+/* Language switching lives in the header: no per-card translation links */
+.article-meta .inline-meta:not(.article-tags):has(> a.link) { display: none; }
+
+/* Header hides on scroll down (class set in custom.ts), but never while you are using it */
+.site-header { transition: transform .25s ease; }
+.left-sidebar.sticky, .right-sidebar.sticky { transition: top .25s ease; }
+body.header-hidden:not(:has(.site-header:focus-within)) {
+    --header-offset: 12px;
+    .site-header { transform: translateY(calc(-100% - 16px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-header, .left-sidebar.sticky, .right-sidebar.sticky { transition: none; }
+}
+
+/* The theme recolours hovered links with the accent, which made the symbol vanish into the card */
+.card-art, .card-art:hover { color: var(--body-background); }
+
+/* Sidebar: avatar, subtitle and GitHub icon centred */
+.left-sidebar header { align-items: center; text-align: center; }
+.left-sidebar .menu-social { justify-content: center; }

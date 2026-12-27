@@ -1,8 +1,8 @@
 ---
-layout: post
 title: 'OverTheWire "Natas" writeup'
-date: 2021-10-09 00:00:00 +0200
-categories: over-the-wire
+date: 2021-10-09T00:00:00+02:00
+categories: ["over-the-wire"]
+art: "?!"
 ---
 
 ## DISCLAIMER

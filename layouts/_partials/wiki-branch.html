@@ -1,0 +1,8 @@
+<ul>
+    {{ range .page.Pages.ByTitle }}
+        <li>
+            <a href="{{ .RelPermalink }}" {{ if eq .RelPermalink $.current.RelPermalink }}aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+            {{ if .IsSection }}{{ partial "wiki-branch.html" (dict "page" . "current" $.current) }}{{ end }}
+        </li>
+    {{ end }}
+</ul>

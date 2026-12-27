@@ -1,8 +1,8 @@
 ---
-layout: post
-title:  "OverTheWire \"Leviathan\" writeup"
-date:   2021-10-05 22:26:00 +0200
-categories: over-the-wire
+title: 'OverTheWire "Leviathan" writeup'
+date: 2021-10-05T22:26:00+02:00
+categories: ["over-the-wire"]
+art: "$_"
 ---
 ## DISCLAIMER
 

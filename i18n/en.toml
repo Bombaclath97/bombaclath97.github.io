@@ -1,0 +1,13 @@
+[article.alert]
+    tip = "Daje"
+    warning = "Bro, watch out"
+    caution = "Holy crap"
+    banger = "FUCKING BANGER"
+
+[notFound]
+    title = "404"
+    subtitle = "AKA either I broke a link, or you fucked up"
+
+[search]
+    placeholder = "Search the blog…"
+    none = "Nothing, bro."

@@ -1,0 +1,10 @@
+[tableOfContents]
+    startLevel = 1
+    endLevel = 3
+    ordered = false
+
+[highlight]
+    noClasses = false
+    codeFences = true
+    lineNos = false
+    tabWidth = 4

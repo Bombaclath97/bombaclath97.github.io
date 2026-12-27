@@ -1,8 +1,8 @@
 ---
-layout: post
-title:  "Hello, World!\\n"
-date:   2021-10-05 20:26:00 +0200
-categories: miscellaneous
+title: "Hello, World!\\n"
+date: 2021-10-05T20:26:00+02:00
+categories: ["miscellaneous"]
+art: "\\n"
 ---
 ## "Hello, World!\n" indeed!
 I finally did it. I now officially have a portfolio/logbook/online-notepad!\

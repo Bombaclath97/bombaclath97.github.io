@@ -1,0 +1,8 @@
+{{- /* Override of Stack's card: posts without an image get a coloured block with the "art" front matter. */ -}}
+{{ $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) }}
+<article class="{{ if $image }}has-image{{ end }}">
+    {{ if not $image }}
+        <a class="card-art" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">{{ .Params.art | default ">_" }}</a>
+    {{ end }}
+    {{ partial "article/components/header" (dict "Page" . "IsList" true) }}
+</article>

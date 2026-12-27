@@ -1,0 +1,6 @@
+{{- /* Search index used by the header search bar (one per language). */ -}}
+{{- $result := slice -}}
+{{- range where site.RegularPages "Type" "in" (slice "post" "writeup" "wiki" "page") -}}
+    {{- $result = $result | append (dict "title" (.Title | htmlUnescape) "url" .RelPermalink "content" (.Plain | htmlUnescape)) -}}
+{{- end -}}
+{{- jsonify $result -}}

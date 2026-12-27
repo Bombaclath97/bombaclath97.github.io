@@ -1,0 +1,14 @@
+baseURL = "https://bombaclath97.github.io/"
+title = "bombaclath.swag"
+theme = "stack"
+defaultContentLanguage = "it"
+enableRobotsTXT = true
+
+[pagination]
+    pagerSize = 9
+
+[permalinks.page]
+    page = "/:slug/"
+
+[outputs]
+    home = ["html", "rss", "json"]
